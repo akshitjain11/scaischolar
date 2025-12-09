@@ -2,7 +2,6 @@
 
 This repository contains two scripts that work together to extract **ASU Fulton Schools of Engineering (FSE) faculty names** and gather their publication data.
 
-
 ## 🛠 Requirements
 
 Install dependencies with:
@@ -30,13 +29,14 @@ make extract-faculty
 ```
 
 ### **Output**
+
 ```
 python -m flordb dataframe name
 ```
 
 Prints dataframe of faculty and their names.
 
-##  2. `main.py` — Publications Crawler
+## 2. `main.py` — Publications Crawler
 
 Crawls the last 10 years of publications for each ASU FSE professor:
 
@@ -56,6 +56,7 @@ Crawls the last 10 years of publications for each ASU FSE professor:
 ```bash
 make asu_authors_papers.csv
 ```
+
 **Output**
 
 A CSV file named:
@@ -66,9 +67,8 @@ Containing:
 | author | title | link | year |
 | ------ | ----- | ---- | ---- |
 
-
-
 ## Miscellaneous
+
 #### `non_affiliate_extractor.py` — Google Scholar Crawler
 
 This script identifies **which professors from the master list did NOT appear in the Google Scholar CSV**, meaning they were either:
@@ -79,12 +79,13 @@ This script identifies **which professors from the master list did NOT appear in
 
 It outputs a clean CSV containing only the **non-affiliated or missing authors**.
 
-   1. Loads the full list of all expected authors.
-   2. Reads the `asu_authors_papers.csv` file.
-   3. Compares the two lists.
-   4. Saves results to `non_affiliate.csv`.
+1.  Loads the full list of all expected authors.
+2.  Reads the `asu_authors_papers.csv` file.
+3.  Compares the two lists.
+4.  Saves results to `non_affiliate.csv`.
 
 Run:
+
 ```bash
 make non_affiliate.csv
 ```

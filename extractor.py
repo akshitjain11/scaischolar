@@ -1,10 +1,11 @@
 import flordb as flor
 
-from extraction.scai import professor_names as scai_professors
+from extraction.faculty_scraper import scrape_faculty
+from extraction.departments import FACULTY_URLS
 
 # TODO: Add more departments
 departments = {
-    "SCAI": sorted(scai_professors),
+    dept: sorted(scrape_faculty(url)) for dept,url in FACULTY_URLS.items()
 }
 
 for dept in flor.loop("department", departments):
